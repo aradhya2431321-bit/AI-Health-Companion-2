@@ -776,102 +776,406 @@ st.markdown("""
 
 
             
+/* =========================================================
+   AI HEALTH COMPANION — PREMIUM UI CSS
+   ========================================================= */
 
-/* ================= 3D MOUSE DEPTH TILT ================= */
+
+/* =========================================================
+   1. BUTTON 3D MOUSE DEPTH TILT
+   ========================================================= */
 
 .stButton > button {
+    position: relative;
+    overflow: hidden;
     transform-style: preserve-3d;
     perspective: 1000px;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        filter 0.25s ease;
 }
 
 .stButton > button:hover {
     transform: rotateX(8deg) rotateY(-8deg) translateY(-4px);
+
+    box-shadow:
+        0 10px 25px rgba(0, 229, 255, 0.25),
+        0 0 20px rgba(0, 229, 255, 0.15);
+
+    filter: brightness(1.08);
 }
 
 
-/* ================= NEON RIPPLE CLICK ================= */
+/* =========================================================
+   2. NEON RIPPLE CLICK EFFECT
+   ========================================================= */
 
 .stButton > button:active::after {
     content: "";
+
     position: absolute;
+
     width: 20px;
     height: 20px;
-    background: rgba(0,229,255,0.6);
+
+    background: rgba(0, 229, 255, 0.6);
+
     border-radius: 50%;
+
     top: 50%;
     left: 50%;
+
     transform: translate(-50%, -50%) scale(1);
+
+    pointer-events: none;
+
     animation: rippleEffect 0.6s ease-out forwards;
 }
 
 @keyframes rippleEffect {
-    to {
+
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.8;
+    }
+
+    100% {
         transform: translate(-50%, -50%) scale(14);
         opacity: 0;
     }
 }
 
 
-/* ================= DYNAMIC GRADIENT SHIFT ================= */
+/* =========================================================
+   3. DYNAMIC GRADIENT BUTTON
+   ========================================================= */
 
 .stButton > button {
-    background:
-      url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='%2300E5FF' d='M12 12c-2-3-6-4-8-2 1 4 4 6 8 5 4 1 7-1 8-5-2-2-6-1-8 2z'/%3E%3C/svg%3E") 
-        no-repeat top 6px right 14px,
-      linear-gradient(270deg, #1f3b5c, #2563eb, #00E5FF, #1f3b5c);
 
-    background-size: 26px 26px, 400% 400%;
-    animation: buttonGlow 3s ease-in-out infinite alternate,
-               floatButton 6s ease-in-out infinite,
-               gradientMove 10s ease infinite;
+    background:
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='%2300E5FF' d='M12 12c-2-3-6-4-8-2 1 4 4 6 8 5 4 1 7-1 8-5-2-2-6-1-8 2z'/%3E%3C/svg%3E")
+        no-repeat top 6px right 14px,
+
+        linear-gradient(
+            270deg,
+            #1f3b5c,
+            #2563eb,
+            #00E5FF,
+            #1f3b5c
+        );
+
+    background-size:
+        26px 26px,
+        400% 400%;
+
+    animation:
+        buttonGlow 3s ease-in-out infinite alternate,
+        floatButton 6s ease-in-out infinite,
+        gradientMove 10s ease infinite;
 }
+
+
+/* =========================================================
+   4. GRADIENT MOVEMENT
+   ========================================================= */
 
 @keyframes gradientMove {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
+
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
 }
 
 
-/* ================= AI BREATHING BACKGROUND ================= */
+/* =========================================================
+   5. AI BUTTON GLOW
+   ========================================================= */
+
+@keyframes buttonGlow {
+
+    0% {
+        box-shadow:
+            0 0 5px rgba(0, 229, 255, 0.15);
+    }
+
+    100% {
+        box-shadow:
+            0 0 20px rgba(0, 229, 255, 0.45),
+            0 0 35px rgba(37, 99, 235, 0.25);
+    }
+}
+
+
+/* =========================================================
+   6. FLOATING BUTTON
+   ========================================================= */
+
+@keyframes floatButton {
+
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-2px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================================
+   7. AI BREATHING BACKGROUND
+   ========================================================= */
 
 .stApp {
-    animation: aiBreathe 14s ease-in-out infinite;
+
+    animation:
+        aiBreathe 14s ease-in-out infinite;
+
 }
+
 
 @keyframes aiBreathe {
+
     0% {
-        background: radial-gradient(circle at 20% 20%, #0f2027, #0a0f1f 70%);
+
+        background:
+            radial-gradient(
+                circle at 20% 20%,
+                #0f2027,
+                #0a0f1f 70%
+            );
+
     }
+
     50% {
-        background: radial-gradient(circle at 80% 80%, #0f2027, #132b45 70%);
+
+        background:
+            radial-gradient(
+                circle at 80% 80%,
+                #0f2027,
+                #132b45 70%
+            );
+
     }
+
     100% {
-        background: radial-gradient(circle at 20% 20%, #0f2027, #0a0f1f 70%);
+
+        background:
+            radial-gradient(
+                circle at 20% 20%,
+                #0f2027,
+                #0a0f1f 70%
+            );
+
     }
+
 }
 
-/* Hide Streamlit top toolbar */
+
+/* =========================================================
+   8. STREAMLIT HEADER
+   ========================================================= */
+
+/*
+   Header hidden, BUT sidebar itself remains visible.
+*/
+
 [data-testid="stHeader"] {
-    display: none;
+    display: none !important;
 }
 
-/* Remove extra top spacing */
+
+/* =========================================================
+   9. SIDEBAR — IMPORTANT
+   ========================================================= */
+
+section[data-testid="stSidebar"] {
+
+    display: block !important;
+
+    visibility: visible !important;
+
+    width: 320px !important;
+
+    min-width: 320px !important;
+
+    max-width: 320px !important;
+
+}
+
+
+/* Sidebar inner container */
+
+section[data-testid="stSidebar"] > div {
+
+    width: 320px !important;
+
+}
+
+
+/* Make sidebar contents visible */
+
+section[data-testid="stSidebar"] * {
+
+    visibility: visible !important;
+
+}
+
+
+/* =========================================================
+   10. SIDEBAR BACKGROUND
+   ========================================================= */
+
+section[data-testid="stSidebar"] {
+
+    background:
+
+        linear-gradient(
+            180deg,
+            #171923 0%,
+            #20232e 50%,
+            #171923 100%
+        ) !important;
+
+    border-right:
+
+        1px solid
+        rgba(0, 229, 255, 0.12);
+
+}
+
+
+/* =========================================================
+   11. SIDEBAR TEXT
+   ========================================================= */
+
+section[data-testid="stSidebar"] h1,
+section[data-testid="stSidebar"] h2,
+section[data-testid="stSidebar"] h3 {
+
+    color: #f5f7ff !important;
+
+}
+
+
+/* =========================================================
+   12. SIDEBAR INPUTS
+   ========================================================= */
+
+section[data-testid="stSidebar"] textarea,
+section[data-testid="stSidebar"] input {
+
+    background-color:
+        #0d1018 !important;
+
+    color:
+        #ffffff !important;
+
+    border:
+        1px solid
+        rgba(0, 229, 255, 0.12) !important;
+
+}
+
+
+/* =========================================================
+   13. MAIN CONTENT SPACING
+   ========================================================= */
+
 .block-container {
-    padding-top: 2rem;
+
+    padding-top: 2rem !important;
+
 }
 
-/* Hide Streamlit footer */
+
+/* =========================================================
+   14. HIDE STREAMLIT FOOTER
+   ========================================================= */
+
 footer {
-    visibility: hidden;
+
+    visibility: hidden !important;
+
 }
 
-/* Hide hamburger menu */
+
+/* =========================================================
+   15. HIDE STREAMLIT MAIN MENU
+   ========================================================= */
+
 #MainMenu {
-    visibility: hidden;
+
+    visibility: hidden !important;
+
 }
 
 
+/* =========================================================
+   16. SMOOTH PAGE EXPERIENCE
+   ========================================================= */
+
+html {
+
+    scroll-behavior: smooth;
+
+}
+
+
+/* =========================================================
+   17. SCROLLBAR
+   ========================================================= */
+
+::-webkit-scrollbar {
+
+    width: 8px;
+
+}
+
+
+::-webkit-scrollbar-track {
+
+    background: #0a0f1f;
+
+}
+
+
+::-webkit-scrollbar-thumb {
+
+    background:
+        linear-gradient(
+            #2563eb,
+            #00E5FF
+        );
+
+    border-radius: 10px;
+
+}
+
+
+::-webkit-scrollbar-thumb:hover {
+
+    background:
+        linear-gradient(
+            #00E5FF,
+            #2563eb
+        );
+
+}
 
 
 
