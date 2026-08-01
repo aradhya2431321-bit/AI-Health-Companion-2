@@ -847,6 +847,108 @@ st.markdown("""
     }
 }
 
+/* =========================================================
+   AI HEALTH COMPANION — PREMIUM UI
+   ========================================================= */
+
+
+/* =========================================================
+   1. 3D MOUSE DEPTH TILT
+   ========================================================= */
+
+.stButton > button {
+
+    position: relative;
+
+    overflow: hidden;
+
+    transform-style: preserve-3d;
+
+    perspective: 1000px;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        filter 0.25s ease;
+
+}
+
+
+.stButton > button:hover {
+
+    transform:
+        rotateX(8deg)
+        rotateY(-8deg)
+        translateY(-4px);
+
+    box-shadow:
+        0 10px 25px rgba(0, 229, 255, 0.25),
+        0 0 20px rgba(0, 229, 255, 0.15);
+
+    filter: brightness(1.08);
+
+}
+
+
+/* =========================================================
+   2. NEON RIPPLE CLICK
+   ========================================================= */
+
+.stButton > button:active::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 20px;
+
+    height: 20px;
+
+    background:
+        rgba(0, 229, 255, 0.6);
+
+    border-radius: 50%;
+
+    top: 50%;
+
+    left: 50%;
+
+    transform:
+        translate(-50%, -50%)
+        scale(1);
+
+    pointer-events: none;
+
+    animation:
+        rippleEffect 0.6s ease-out forwards;
+
+}
+
+
+@keyframes rippleEffect {
+
+    0% {
+
+        transform:
+            translate(-50%, -50%)
+            scale(1);
+
+        opacity: 0.8;
+
+    }
+
+    100% {
+
+        transform:
+            translate(-50%, -50%)
+            scale(14);
+
+        opacity: 0;
+
+    }
+
+}
+
 
 /* =========================================================
    3. DYNAMIC GRADIENT BUTTON
@@ -855,8 +957,12 @@ st.markdown("""
 .stButton > button {
 
     background:
+
         url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='%2300E5FF' d='M12 12c-2-3-6-4-8-2 1 4 4 6 8 5 4 1 7-1 8-5-2-2-6-1-8 2z'/%3E%3C/svg%3E")
-        no-repeat top 6px right 14px,
+
+        no-repeat
+        top 6px
+        right 14px,
 
         linear-gradient(
             270deg,
@@ -867,13 +973,21 @@ st.markdown("""
         );
 
     background-size:
+
         26px 26px,
         400% 400%;
 
     animation:
-        buttonGlow 3s ease-in-out infinite alternate,
-        floatButton 6s ease-in-out infinite,
-        gradientMove 10s ease infinite;
+
+        buttonGlow
+        3s ease-in-out infinite alternate,
+
+        floatButton
+        6s ease-in-out infinite,
+
+        gradientMove
+        10s ease infinite;
+
 }
 
 
@@ -884,16 +998,26 @@ st.markdown("""
 @keyframes gradientMove {
 
     0% {
-        background-position: 0% 50%;
+
+        background-position:
+            0% 50%;
+
     }
 
     50% {
-        background-position: 100% 50%;
+
+        background-position:
+            100% 50%;
+
     }
 
     100% {
-        background-position: 0% 50%;
+
+        background-position:
+            0% 50%;
+
     }
+
 }
 
 
@@ -904,15 +1028,25 @@ st.markdown("""
 @keyframes buttonGlow {
 
     0% {
+
         box-shadow:
-            0 0 5px rgba(0, 229, 255, 0.15);
+            0 0 5px
+            rgba(0, 229, 255, 0.15);
+
     }
 
     100% {
+
         box-shadow:
-            0 0 20px rgba(0, 229, 255, 0.45),
-            0 0 35px rgba(37, 99, 235, 0.25);
+
+            0 0 20px
+            rgba(0, 229, 255, 0.45),
+
+            0 0 35px
+            rgba(37, 99, 235, 0.25);
+
     }
+
 }
 
 
@@ -923,16 +1057,26 @@ st.markdown("""
 @keyframes floatButton {
 
     0% {
-        transform: translateY(0);
+
+        transform:
+            translateY(0);
+
     }
 
     50% {
-        transform: translateY(-2px);
+
+        transform:
+            translateY(-2px);
+
     }
 
     100% {
-        transform: translateY(0);
+
+        transform:
+            translateY(0);
+
     }
+
 }
 
 
@@ -943,7 +1087,8 @@ st.markdown("""
 .stApp {
 
     animation:
-        aiBreathe 14s ease-in-out infinite;
+        aiBreathe
+        14s ease-in-out infinite;
 
 }
 
@@ -953,6 +1098,7 @@ st.markdown("""
     0% {
 
         background:
+
             radial-gradient(
                 circle at 20% 20%,
                 #0f2027,
@@ -964,6 +1110,7 @@ st.markdown("""
     50% {
 
         background:
+
             radial-gradient(
                 circle at 80% 80%,
                 #0f2027,
@@ -975,6 +1122,7 @@ st.markdown("""
     100% {
 
         background:
+
             radial-gradient(
                 circle at 20% 20%,
                 #0f2027,
@@ -988,19 +1136,16 @@ st.markdown("""
 
 /* =========================================================
    8. STREAMLIT HEADER
+   =========================================================
+
+   IMPORTANT:
+   Header is NOT hidden.
+   Streamlit top toolbar remains visible.
    ========================================================= */
-
-/*
-   Header hidden, BUT sidebar itself remains visible.
-*/
-
-[data-testid="stHeader"] {
-    display: none !important;
-}
 
 
 /* =========================================================
-   9. SIDEBAR — IMPORTANT
+   9. SIDEBAR — ALWAYS VISIBLE
    ========================================================= */
 
 section[data-testid="stSidebar"] {
@@ -1018,7 +1163,9 @@ section[data-testid="stSidebar"] {
 }
 
 
-/* Sidebar inner container */
+/* =========================================================
+   10. SIDEBAR INNER AREA
+   ========================================================= */
 
 section[data-testid="stSidebar"] > div {
 
@@ -1027,7 +1174,9 @@ section[data-testid="stSidebar"] > div {
 }
 
 
-/* Make sidebar contents visible */
+/* =========================================================
+   11. SIDEBAR CONTENT
+   ========================================================= */
 
 section[data-testid="stSidebar"] * {
 
@@ -1037,7 +1186,7 @@ section[data-testid="stSidebar"] * {
 
 
 /* =========================================================
-   10. SIDEBAR BACKGROUND
+   12. SIDEBAR BACKGROUND
    ========================================================= */
 
 section[data-testid="stSidebar"] {
@@ -1054,26 +1203,40 @@ section[data-testid="stSidebar"] {
     border-right:
 
         1px solid
-        rgba(0, 229, 255, 0.12);
+        rgba(0, 229, 255, 0.15);
 
 }
 
 
 /* =========================================================
-   11. SIDEBAR TEXT
+   13. SIDEBAR HEADINGS
    ========================================================= */
 
 section[data-testid="stSidebar"] h1,
 section[data-testid="stSidebar"] h2,
 section[data-testid="stSidebar"] h3 {
 
-    color: #f5f7ff !important;
+    color:
+        #f5f7ff !important;
 
 }
 
 
 /* =========================================================
-   12. SIDEBAR INPUTS
+   14. SIDEBAR TEXT
+   ========================================================= */
+
+section[data-testid="stSidebar"] p,
+section[data-testid="stSidebar"] label {
+
+    color:
+        #e8ecf7 !important;
+
+}
+
+
+/* =========================================================
+   15. SIDEBAR INPUTS
    ========================================================= */
 
 section[data-testid="stSidebar"] textarea,
@@ -1087,69 +1250,100 @@ section[data-testid="stSidebar"] input {
 
     border:
         1px solid
-        rgba(0, 229, 255, 0.12) !important;
+        rgba(0, 229, 255, 0.15) !important;
 
 }
 
 
 /* =========================================================
-   13. MAIN CONTENT SPACING
+   16. SIDEBAR BUTTONS
+   ========================================================= */
+
+section[data-testid="stSidebar"] button {
+
+    transition:
+        all 0.2s ease;
+
+}
+
+
+section[data-testid="stSidebar"] button:hover {
+
+    transform:
+        translateX(3px);
+
+}
+
+
+/* =========================================================
+   17. MAIN CONTENT
    ========================================================= */
 
 .block-container {
 
-    padding-top: 2rem !important;
+    padding-top:
+        2rem !important;
 
 }
 
 
 /* =========================================================
-   14. HIDE STREAMLIT FOOTER
+   18. DO NOT HIDE STREAMLIT HEADER
    ========================================================= */
 
-footer {
-
-    visibility: hidden !important;
-
-}
+/*
+   No stHeader hiding code here.
+   Streamlit header remains visible.
+*/
 
 
 /* =========================================================
-   15. HIDE STREAMLIT MAIN MENU
+   19. DO NOT HIDE MAIN MENU
    ========================================================= */
 
-#MainMenu {
-
-    visibility: hidden !important;
-
-}
+/*
+   No #MainMenu hiding code here.
+   Streamlit menu remains visible.
+*/
 
 
 /* =========================================================
-   16. SMOOTH PAGE EXPERIENCE
+   20. DO NOT HIDE FOOTER
+   ========================================================= */
+
+/*
+   Footer remains visible.
+*/
+
+
+/* =========================================================
+   21. SMOOTH SCROLL
    ========================================================= */
 
 html {
 
-    scroll-behavior: smooth;
+    scroll-behavior:
+        smooth;
 
 }
 
 
 /* =========================================================
-   17. SCROLLBAR
+   22. PREMIUM SCROLLBAR
    ========================================================= */
 
 ::-webkit-scrollbar {
 
-    width: 8px;
+    width:
+        8px;
 
 }
 
 
 ::-webkit-scrollbar-track {
 
-    background: #0a0f1f;
+    background:
+        #0a0f1f;
 
 }
 
@@ -1157,12 +1351,14 @@ html {
 ::-webkit-scrollbar-thumb {
 
     background:
+
         linear-gradient(
             #2563eb,
             #00E5FF
         );
 
-    border-radius: 10px;
+    border-radius:
+        10px;
 
 }
 
@@ -1170,6 +1366,7 @@ html {
 ::-webkit-scrollbar-thumb:hover {
 
     background:
+
         linear-gradient(
             #00E5FF,
             #2563eb
@@ -1177,6 +1374,20 @@ html {
 
 }
 
+
+/* =========================================================
+   23. SELECTION EFFECT
+   ========================================================= */
+
+::selection {
+
+    background:
+        rgba(0, 229, 255, 0.30);
+
+    color:
+        #ffffff;
+
+}
 
 
 
